@@ -1,0 +1,21 @@
+{
+  "name": "monaco",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.53.0"
+  },
+  "scripts": {
+    "bundleWorker": "bun build node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js --outfile=dist/ts.worker.js --format=iife",
+    "build": "bun build index.ts --target=browser --outfile=[hash].js --outdir=./dist --bundle --inject:./inject-css.js",
+    "deploy": "cp ./dist/index.js ../../mods/index.mjs",
+    "b": "bun run bundleWorker && bun run build && bun run deploy"
+  }
+}
