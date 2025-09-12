@@ -14,8 +14,9 @@
   },
   "scripts": {
     "bundleWorker": "bun build node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js --outfile=dist/ts.worker.js --format=iife",
-    "build": "bun build index.ts --target=browser --outfile=[hash].js --outdir=./dist --bundle --inject:./inject-css.js",
-    "deploy": "cp ./dist/index.js ../../mods/index.mjs",
-    "b": "bun run bundleWorker && bun run build && bun run deploy"
+    "build": "bun build index.ts --target=browser --outdir=./dist --bundle",
+    "postbuild": "mkdir ../../mods/monaco",
+    "deploy": "cp ./dist/* ../../mods/",
+    "b": "bun run bundleWorker && bun run build && bun run postbuild && bun run deploy"
   }
 }
